@@ -14,28 +14,28 @@ import { View, CartItem } from './types';
 
 // Subtle transition variants for page views
 const pageVariants = {
-  initial: { 
-    opacity: 0, 
-    filter: 'blur(8px)', 
-    scale: 0.98 
+  initial: {
+    opacity: 0,
+    filter: 'blur(8px)',
+    scale: 0.98
   },
-  animate: { 
-    opacity: 1, 
-    filter: 'blur(0px)', 
+  animate: {
+    opacity: 1,
+    filter: 'blur(0px)',
     scale: 1,
-    transition: { 
-      duration: 0.6, 
-      ease: [0.22, 1, 0.36, 1] 
-    } 
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    }
   },
-  exit: { 
-    opacity: 0, 
-    filter: 'blur(8px)', 
+  exit: {
+    opacity: 0,
+    filter: 'blur(8px)',
     scale: 1.02,
-    transition: { 
-      duration: 0.5, 
-      ease: [0.22, 1, 0.36, 1] 
-    } 
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1]
+    }
   }
 };
 
@@ -97,7 +97,7 @@ function App() {
 
   return (
     <div className="relative w-full h-screen overflow-hidden text-white selection:bg-yellow-400 selection:text-black font-['Jost'] bg-[#0f0f0f]">
-      
+
       {/* --- Global Background Layer --- */}
       <div className="absolute inset-0 z-0 transition-opacity duration-1000">
         <AnimatePresence mode="popLayout">
@@ -112,20 +112,20 @@ function App() {
             />
           )}
           {view !== 'home' && (
-             <motion.div
-                key="dark-bg"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] to-black bg-pattern"
-             />
+            <motion.div
+              key="dark-bg"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] to-black bg-pattern"
+            />
           )}
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none"></div>
       </div>
 
-      <Navbar 
-        onMenuClick={() => setIsMenuOpen(true)} 
+      <Navbar
+        onMenuClick={() => setIsMenuOpen(true)}
         onCartClick={() => setIsCartOpen(true)}
         onNavigate={setView}
         cartCount={cartCount}
@@ -133,92 +133,92 @@ function App() {
 
       <AnimatePresence mode="wait">
         {view === 'home' && (
-          <motion.div 
-            key="home" 
+          <motion.div
+            key="home"
             className="absolute inset-0 z-10"
             variants={pageVariants}
             initial="initial"
             animate="animate"
             exit="exit"
           >
-            <Hero 
+            <Hero
               flavor={currentFlavor}
               direction={direction}
               onNext={nextFlavor}
               onPrev={prevFlavor}
               mousePos={mousePos}
-              onAddToCart={addToCart}
+              onOrderNow={() => setView('contact')}
             />
           </motion.div>
         )}
-        
+
         {view === 'story' && (
-          <motion.div 
-            key="story" 
+          <motion.div
+            key="story"
             className="absolute inset-0 z-20"
             variants={pageVariants}
             initial="initial"
             animate="animate"
             exit="exit"
           >
-             <StoryPage />
+            <StoryPage />
           </motion.div>
         )}
 
         {view === 'recipes' && (
-          <motion.div 
-            key="recipes" 
+          <motion.div
+            key="recipes"
             className="absolute inset-0 z-20"
             variants={pageVariants}
             initial="initial"
             animate="animate"
             exit="exit"
           >
-             <RecipesPage />
+            <RecipesPage onAddToCart={addToCart} />
           </motion.div>
         )}
 
         {view === 'merch' && (
-          <motion.div 
-            key="merch" 
+          <motion.div
+            key="merch"
             className="absolute inset-0 z-20"
             variants={pageVariants}
             initial="initial"
             animate="animate"
             exit="exit"
           >
-             <MerchPage onAddToCart={addToCart} />
+            <MerchPage onAddToCart={addToCart} />
           </motion.div>
         )}
 
         {view === 'contact' && (
-          <motion.div 
-            key="contact" 
+          <motion.div
+            key="contact"
             className="absolute inset-0 z-20"
             variants={pageVariants}
             initial="initial"
             animate="animate"
             exit="exit"
           >
-             <ContactPage />
+            <ContactPage />
           </motion.div>
         )}
       </AnimatePresence>
-      
+
       {/* Overlays */}
-      <MenuOverlay 
-        isOpen={isMenuOpen} 
-        onClose={() => setIsMenuOpen(false)} 
+      <MenuOverlay
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
         onNavigate={setView}
       />
-      <CartSidebar 
-        isOpen={isCartOpen} 
-        onClose={() => setIsCartOpen(false)} 
+      <CartSidebar
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
         cart={cart}
         onRemove={removeFromCart}
         onUpdateQuantity={updateQuantity}
       />
-      
+
       {/* Hidden Feature */}
       <EasterEgg />
 

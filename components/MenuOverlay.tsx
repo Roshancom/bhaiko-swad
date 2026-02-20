@@ -30,7 +30,10 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({ isOpen, onClose, onNav
       transition={{ type: "spring", damping: 25, stiffness: 200 }}
       className="fixed inset-0 bg-[#0a0a0a] z-[60] flex flex-col items-center justify-center text-white"
     >
-      <button onClick={onClose} className="absolute top-8 left-8 p-2 hover:bg-white/10 rounded-full transition-colors">
+      <button
+        onClick={onClose}
+        className="absolute top-8 left-1/2 -translate-x-1/2 p-2 hover:bg-white/10 rounded-full transition-colors"
+      >
         <X size={32} />
       </button>
 
@@ -48,8 +51,8 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({ isOpen, onClose, onNav
           </motion.button>
         ))}
       </nav>
-      
-      <motion.div 
+
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: isOpen ? 0.5 : 0 }}
         transition={{ delay: 0.8 }}

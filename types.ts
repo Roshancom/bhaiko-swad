@@ -15,6 +15,12 @@ export interface Flavor {
   subTitle: string;
   description: string;
   price: string;
+  prepTime: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  recipe: {
+    ingredients: string[];
+    instructions: string[];
+  };
   colorTheme: {
     background: string; // Tailwind bg class
     accent: string;
@@ -34,6 +40,7 @@ export interface Recipe {
   title: string;
   description: string;
   image: string;
+  price: number;
   time: string;
   difficulty: string;
 }

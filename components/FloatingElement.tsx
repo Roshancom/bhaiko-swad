@@ -10,15 +10,15 @@ interface FloatingElementProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const FloatingElement: React.FC<FloatingElementProps> = ({ 
-  src, 
-  className, 
-  delay = 0, 
+export const FloatingElement: React.FC<FloatingElementProps> = ({
+  src,
+  className,
+  delay = 0,
   duration = 3,
   rotation = 0,
-  size = 'md' 
+  size = 'md'
 }) => {
-  
+
   const sizeClasses = {
     sm: 'w-16 h-16 md:w-20 md:h-20',
     md: 'w-24 h-24 md:w-32 md:h-32',
@@ -27,20 +27,24 @@ export const FloatingElement: React.FC<FloatingElementProps> = ({
 
   return (
     <motion.div
-      className={`absolute rounded-full border-4 border-white/20 shadow-2xl overflow-hidden ${sizeClasses[size]} ${className}`}
-      initial={{ y: 0, rotate: rotation }}
-      animate={{ 
-        y: [-10, 10, -10],
-        rotate: [rotation - 5, rotation + 5, rotation - 5]
+      className={`absolute rounded-full border border-white/20 bg-white/5 backdrop-blur-md shadow-2xl overflow-hidden flex items-center justify-center ${sizeClasses[size]} ${className}`}
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        y: [0, -10, 0],
+        rotate: [0, 5, 0]
       }}
-      transition={{ 
-        duration: duration, 
-        repeat: Infinity, 
-        ease: "easeInOut",
-        delay: delay 
+      transition={{
+        opacity: { duration: 0.5, delay: delay },
+        y: { duration: duration, repeat: Infinity, ease: "easeInOut", delay: delay },
+        rotate: { duration: duration * 1.2, repeat: Infinity, ease: "easeInOut", delay: delay }
       }}
     >
-      <img src={src} alt="Decoration" className="w-full h-full object-cover" />
+      <img
+        src={src}
+        alt="Menu Item"
+        className="w-full h-full object-cover scale-105 pointer-events-none p-0 m-0"
+      />
     </motion.div>
   );
 };

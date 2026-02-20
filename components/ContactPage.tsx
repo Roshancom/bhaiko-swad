@@ -5,54 +5,54 @@ import { Footer } from './Footer';
 
 export const ContactPage: React.FC = () => {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="relative w-full h-full pt-32 overflow-y-auto pb-0"
     >
       <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 px-6 md:px-20 mb-20">
-        
+
         {/* Info Side */}
         <div className="space-y-8">
-          <motion.h1 
-             initial={{ y: 20, opacity: 0 }}
-             animate={{ y: 0, opacity: 1 }}
-             className="text-5xl md:text-7xl font-['Anton'] uppercase text-white"
-           >
-             Get in <span className="text-yellow-400">Touch</span>
-           </motion.h1>
-           <p className="text-white/60 font-['Jost'] text-lg">
-             Craving momos? Want to book us for an event? Or just want to say Namaste? Drop us a line.
-           </p>
+          <motion.h1
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="text-5xl md:text-7xl font-['Anton'] uppercase text-white"
+          >
+            Get in <span className="text-yellow-400">Touch</span>
+          </motion.h1>
+          <p className="text-white/60 font-['Jost'] text-lg">
+            Craving momos? Want to book us for an event? Or just want to say Namaste? Drop us a line.
+          </p>
 
-           <div className="space-y-6 pt-8">
-              <div className="flex items-center gap-4 text-white">
-                 <div className="p-3 bg-white/10 rounded-full"><MapPin className="text-yellow-400" /></div>
-                 <div>
-                    <h3 className="font-['Oswald'] uppercase text-sm opacity-50">Headquarters</h3>
-                    <p className="font-['Jost']">Kathmandu, Nepal</p>
-                 </div>
+          <div className="space-y-6 pt-8">
+            <div className="flex items-center gap-4 text-white">
+              <div className="p-3 bg-white/10 rounded-full"><MapPin className="text-yellow-400" /></div>
+              <div>
+                <h3 className="font-['Oswald'] uppercase text-sm opacity-50">Headquarters</h3>
+                <p className="font-['Jost']">Kathmandu, Nepal</p>
               </div>
-              <div className="flex items-center gap-4 text-white">
-                 <div className="p-3 bg-white/10 rounded-full"><Mail className="text-yellow-400" /></div>
-                 <div>
-                    <h3 className="font-['Oswald'] uppercase text-sm opacity-50">Email</h3>
-                    <p className="font-['Jost']">namaste@bhaikoswad.com</p>
-                 </div>
+            </div>
+            <div className="flex items-center gap-4 text-white">
+              <div className="p-3 bg-white/10 rounded-full"><Mail className="text-yellow-400" /></div>
+              <div>
+                <h3 className="font-['Oswald'] uppercase text-sm opacity-50">Email</h3>
+                <p className="font-['Jost']">namaste@bhaikoswad.com</p>
               </div>
-              <div className="flex items-center gap-4 text-white">
-                 <div className="p-3 bg-white/10 rounded-full"><Phone className="text-yellow-400" /></div>
-                 <div>
-                    <h3 className="font-['Oswald'] uppercase text-sm opacity-50">Phone</h3>
-                    <p className="font-['Jost']">+977 1 444 5555</p>
-                 </div>
+            </div>
+            <div className="flex items-center gap-4 text-white">
+              <div className="p-3 bg-white/10 rounded-full"><Phone className="text-yellow-400" /></div>
+              <div>
+                <h3 className="font-['Oswald'] uppercase text-sm opacity-50">Phone</h3>
+                <p className="font-['Jost']">+977 1 444 5555</p>
               </div>
-           </div>
+            </div>
+          </div>
         </div>
 
         {/* Form Side */}
-        <motion.form 
+        <motion.form
           initial={{ x: 50, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
